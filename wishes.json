@@ -161,7 +161,12 @@
     "category": "books",
     "note": "",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "any"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqhgs0f",
