@@ -82,7 +82,12 @@
     "note": "a cute backpack not ugly color, like white/cream/pinkish, just light overall",
     "dream": false,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny",
+      "bday"
+    ]
   },
   {
     "id": "wmxg4ve5y",
