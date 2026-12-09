@@ -137,6 +137,12 @@
   .listpick { display: flex; gap: 8px; }
   .listpick label { flex: 1; }
   .listpick input { position: absolute; opacity: 0; pointer-events: none; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .hearts { color: var(--pink); font-size: 14px; letter-spacing: .1em; }
+  .occ { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid var(--ink); padding: 4px 6px; }
+  .bf .occ { border-color: #777; color: #c9c9c9; }
+  .filters .break { flex-basis: 100%; height: 0; }
+  .filters .flabel { align-self: center; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-right: 4px; }
   .listpick span { display: block; text-align: center; font: 700 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 12px; border: 1.5px solid var(--ink); cursor: pointer; color: var(--ink); margin: 0; }
   .listpick input:checked + span { background: var(--lime); }
   .listpick input[value=bf]:checked + span { background: var(--ink); color: var(--lime); }
@@ -165,7 +171,7 @@
       <div class="label">wishlist · <span id="updated"></span></div>
       <h1>Wish<br>list</h1>
       <span class="script">kat's little</span>
-      <p class="intro">Birthdays, Christmas, "saw this and thought of you" — here's what I'd actually love. Pink tag = dream item.</p>
+      <p class="intro">Birthdays, Christmas, "saw this and thought of you" — here's what I'd actually love. Hearts = how much I want it, tags = good for New Year or birthday.</p>
       <div class="actions">
         <button class="btn" id="share">Share this list</button>
       </div>
@@ -232,7 +238,20 @@
     <label class="field"><span>Category</span><input name="category" list="cats" placeholder="fashion"></label>
     <datalist id="cats"></datalist>
     <label class="field"><span>Note</span><textarea name="note" rows="2" placeholder="size, colour, why…"></textarea></label>
-    <label class="check"><input type="checkbox" name="dream"> Dream item ♡</label>
+    <div class="field"><span>How much I want it</span>
+      <div class="listpick">
+        <label><input type="radio" name="want" value="1"><span>♥ nice</span></label>
+        <label><input type="radio" name="want" value="2" checked><span>♥♥ really</span></label>
+        <label><input type="radio" name="want" value="3"><span>♥♥♥ dream</span></label>
+      </div>
+    </div>
+    <div class="field"><span>Good gift for (pick any)</span>
+      <div class="listpick">
+        <label><input type="checkbox" name="occ" value="ny"><span>New Year</span></label>
+        <label><input type="checkbox" name="occ" value="bday"><span>Birthday</span></label>
+        <label><input type="checkbox" name="occ" value="any"><span>Just because</span></label>
+      </div>
+    </div>
     <div class="err" id="wishErr"></div>
     <div class="actions">
       <button type="button" class="btn ghost" data-close>Cancel</button>
@@ -278,7 +297,11 @@ const store = {
 };
 
 let ITEMS = [];
-let active = "all";
+let active = "all", activeOcc = "all";
+const OCC = { ny: "New Year", bday: "Birthday", any: "Just because" };
+// how much I want it: 1 nice · 2 really · 3 dream (old items: dream → 3, else 2)
+const wantOf = i => i.want ? +i.want : (i.dream ? 3 : 2);
+const occOf = i => Array.isArray(i.occasion) ? i.occasion : [];
 const $ = id => document.getElementById(id);
 const grid = $("grid"), filters = $("filters");
 
@@ -379,7 +402,9 @@ function openForm(item, list) {
   $("wishTitle").innerHTML = item ? "Edit <em>wish</em>" : "New <em>wish</em>";
   $("wishSubmit").textContent = item ? "Save changes" : "Add to list";
   if (item) ["name","link","price","store","image","category","note"].forEach(k => f[k].value = item[k] || "");
-  f.dream.checked = !!(item && item.dream);
+  f.want.value = String(item ? wantOf(item) : 2);
+  const occ = item ? occOf(item) : [];
+  f.querySelectorAll('[name=occ]').forEach(c => c.checked = occ.includes(c.value));
   f.list.value = (item ? item.list : list) === "bf" ? "bf" : "wish";
   setPreview(item && item.image);
   $("cats").innerHTML = [...new Set(ITEMS.map(i => i.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("");
@@ -637,7 +662,8 @@ $("wishForm").onsubmit = async e => {
     const data = {
       name: f.name.value.trim(), store: f.store.value.trim(), price: f.price.value.trim(),
       link: f.link.value.trim(), image,
-      category: f.category.value.trim().toLowerCase(), note: f.note.value.trim(), dream: f.dream.checked, list: f.list.value
+      category: f.category.value.trim().toLowerCase(), note: f.note.value.trim(), want: +f.want.value, dream: f.want.value === "3",
+      occasion: [...f.querySelectorAll('[name=occ]:checked')].map(c => c.value), list: f.list.value
     };
     btn.textContent = "Saving…";
     if (editingId) {
@@ -675,16 +701,21 @@ function renderFilters() {
   const wishes = ITEMS.filter(i => !isBF(i));
   const cats = ["all", ...new Set(wishes.map(i => i.category).filter(Boolean))];
   if (!cats.includes(active)) active = "all";
+  const occs = ["all", ...Object.keys(OCC).filter(o => wishes.some(i => occOf(i).includes(o)))];
+  if (!occs.includes(activeOcc)) activeOcc = "all";
   filters.innerHTML = cats.map(c => `<button class="chip ${c === active ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")
+    + (occs.length > 1 ? `<span class="break"></span><span class="flabel">gift for</span>`
+      + occs.map(o => `<button class="chip ${o === activeOcc ? "on" : ""}" data-occ="${o}">${o === "all" ? "any time" : esc(OCC[o])}</button>`).join("") : "")
     + `<span class="count" id="count"></span>`;
-  filters.querySelectorAll(".chip").forEach(b => b.onclick = () => { active = b.dataset.cat; render(); });
+  filters.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { active = b.dataset.cat; render(); });
+  filters.querySelectorAll("[data-occ]").forEach(b => b.onclick = () => { activeOcc = b.dataset.occ; render(); });
 }
 
-const sortItems = l => l.sort((a, b) => (a.got - b.got) || (b.dream - a.dream));
+const sortItems = l => l.sort((a, b) => (a.got - b.got) || (wantOf(b) - wantOf(a)));
 const plural = n => `${n} item${n === 1 ? "" : "s"}`;
 
 function renderGrid() {
-  const list = sortItems(ITEMS.filter(i => !isBF(i) && (active === "all" || i.category === active)));
+  const list = sortItems(ITEMS.filter(i => !isBF(i) && (active === "all" || i.category === active) && (activeOcc === "all" || occOf(i).includes(activeOcc))));
   $("count").textContent = plural(list.length);
   fillGrid(grid, list, false);
 }
@@ -715,10 +746,11 @@ function fillGrid(el, list, bf) {
         ${i.image ? `<img src="${esc(imgSrc(i.image))}" alt="${esc(i.name)}" loading="lazy" data-fallback="${esc(i.name)}">`
                   : `<div class="fallback">${esc(i.name)}</div>`}
         <span class="num">${String(n + 1).padStart(2, "0")}</span>
-        ${i.dream && !i.got ? `<span class="dream">${bf ? "must have" : "dream ♡"}</span>` : ""}
+        ${wantOf(i) === 3 && !i.got ? `<span class="dream">${bf ? "must have" : "dream ♡"}</span>` : ""}
       </div>
       <div class="meta"><span>${esc(i.store)}</span><span class="price">${esc(i.price)}</span></div>
       <div class="name">${esc(i.name)}</div>
+      <div class="tags"><span class="hearts" title="how much I want it">${"♥".repeat(wantOf(i))}${"♡".repeat(3 - wantOf(i))}</span>${occOf(i).map(o => `<span class="occ">${esc(OCC[o] || o)}</span>`).join("")}</div>
       ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
       <span class="go">${i.got ? (bf ? "bought" : "already have it") : (bf ? "view →" : "get it →")}</span>
       <div class="tools">
