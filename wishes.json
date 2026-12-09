@@ -100,7 +100,12 @@
     "note": "i have a plain white wall in my new apartment",
     "dream": false,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny",
+      "any"
+    ]
   },
   {
     "id": "wmw1xzibo",
