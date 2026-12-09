@@ -10,7 +10,12 @@
     "note": "my phone is about to die",
     "dream": true,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ]
   },
   {
     "id": "wmxg5cbr5",
