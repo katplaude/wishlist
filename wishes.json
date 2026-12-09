@@ -28,7 +28,12 @@
     "note": "elegant GOLD earrings that i can wear everyday",
     "dream": false,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 2,
+    "occasion": [
+      "ny",
+      "bday"
+    ]
   },
   {
     "id": "wmxg59l2i",
