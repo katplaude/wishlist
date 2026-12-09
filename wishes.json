@@ -59,7 +59,12 @@
     "note": "a good brown fur coat",
     "dream": true,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ]
   },
   {
     "id": "wmxg520p2",
