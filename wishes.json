@@ -212,7 +212,13 @@
     "category": "fashion",
     "note": "dont have to explain a coach bag",
     "dream": true,
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqgzsle",
