@@ -195,7 +195,13 @@
     "category": "house",
     "note": "can be any",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqhc2gg",
