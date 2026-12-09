@@ -178,7 +178,12 @@
     "category": "house",
     "note": "any induction moka express",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqheuon",
