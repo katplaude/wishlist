@@ -41,7 +41,12 @@
     "note": "for me to become a pilates coach",
     "dream": true,
     "list": "wish",
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ]
   },
   {
     "id": "wmxg568ml",
