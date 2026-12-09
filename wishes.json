@@ -308,7 +308,13 @@
     "category": "cosmetics",
     "note": "my FAVVV perfume ever im out of it:(",
     "dream": true,
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqg7cew",
