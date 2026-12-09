@@ -290,7 +290,13 @@
     "category": "cosmetics",
     "note": "i loved it so much in paris",
     "dream": true,
-    "got": false
+    "got": false,
+    "want": 3,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqgbdgz",
