@@ -130,7 +130,13 @@
     "category": "",
     "note": "i need one good",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 2,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmw1xbuni",
