@@ -1,5 +1,18 @@
 [
   {
+    "id": "wmxg568ml",
+    "name": "Fur coat",
+    "store": "",
+    "price": "idk",
+    "link": "https://i.pinimg.com/736x/07/13/8f/07138fccd8193c0cb82bd3238c0fa466.jpg",
+    "image": "https://i.pinimg.com/736x/07/13/8f/07138fccd8193c0cb82bd3238c0fa466.jpg",
+    "category": "",
+    "note": "a good brown fur coat",
+    "dream": true,
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxg520p2",
     "name": "Backpack",
     "store": "Northface",
