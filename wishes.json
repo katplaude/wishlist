@@ -1,5 +1,18 @@
 [
   {
+    "id": "wmxg5gwm0",
+    "name": "new phone",
+    "store": "apple",
+    "price": "1200€",
+    "link": "https://www.apple.com/de/iphone-18-pro/?afid=p240%7Cgo~cmp-24239411515~adg-200944164958~ad-824039514198_kwd-308199750716~dev-c~ext-~prd-~mca-~nt-search&cid=wwa-de-kwgo-iphone-noncore_iphone18pro-iphone18pro-iphone18pro_hero_avail_090926-iPhone18Pro_NonCore_MM-iPhone18Pro-",
+    "image": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcStmqpeLjlefRIfwoOxnpvQI_Uk_hK1c3KtJJXVFnSw_5m27jKfZdd4y2VMpbZdQoh9ffL7dB9HUvmYvXVx449Co0kwQk8IIEFgiFaXYkj4w7fVm1HmLroaclOd8HihI6hEoxt8tw&usqp=CAc",
+    "category": "electronics",
+    "note": "my phone is about to die",
+    "dream": true,
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxg5cbr5",
     "name": "gold earrings",
     "store": "",
