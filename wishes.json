@@ -1,5 +1,18 @@
 [
   {
+    "id": "wmxg520p2",
+    "name": "Backpack",
+    "store": "Northface",
+    "price": "124€",
+    "link": "https://www.zalando.de/the-north-face-borealis-classic-unisex-tagesrucksack-light-greytaupe-th344e013-c22.html",
+    "image": "https://img01.ztat.net/article/spp-media-p1/c9b93cac46de4f5b81b49fee29fa0a97/add7aed5649d4cc290d0fa5ee2629e0f.jpg?imwidth=1800&filter=packshot",
+    "category": "fashion",
+    "note": "a cute backpack not ugly color, like white/cream/pinkish, just light overall",
+    "dream": false,
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxg4ve5y",
     "name": "Mini Projector, Philoent Smart Projector 4K/1080P Supports Latest Apps WiFi 6 Bluetooth 5.4 Car Screen Keystone Correction Low Noise, Ultra Short Distance Projector Provides Large Image in Small",
     "store": "Amazon",
