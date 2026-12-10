@@ -297,7 +297,13 @@
     "category": "house",
     "note": "can be any towel but good quality and pretty",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny",
+      "any"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqgrunb",
