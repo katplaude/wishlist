@@ -213,7 +213,12 @@
     "category": "house",
     "note": "can be any smart gardens",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqha478",
