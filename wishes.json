@@ -178,7 +178,7 @@
     "category": "house",
     "note": "any induction moka express",
     "dream": false,
-    "got": false,
+    "got": true,
     "want": 1,
     "occasion": [
       "ny"
