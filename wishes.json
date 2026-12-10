@@ -327,7 +327,14 @@
     "category": "house",
     "note": "berlins water is hard",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 2,
+    "occasion": [
+      "ny",
+      "bday",
+      "any"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqgimu9",
