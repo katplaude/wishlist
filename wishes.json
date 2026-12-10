@@ -346,7 +346,13 @@
     "category": "cosmetics",
     "note": "to make my skin glowy",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 1,
+    "occasion": [
+      "ny",
+      "any"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqgf8q2",
