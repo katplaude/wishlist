@@ -230,7 +230,13 @@
     "category": "house",
     "note": "can be any sunrise alarm",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 2,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqh71gt",
