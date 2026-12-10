@@ -1,5 +1,23 @@
 [
   {
+    "id": "wmxhi03hj",
+    "name": "teaset",
+    "store": "",
+    "price": "",
+    "link": "",
+    "image": "https://i.pinimg.com/736x/91/90/fa/9190fa677e9ddda332fe432a156de546.jpg",
+    "category": "house",
+    "note": "cute one",
+    "want": 2,
+    "dream": false,
+    "occasion": [
+      "ny",
+      "bday"
+    ],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxhhxp60",
     "name": "lounge wear/pyjama",
     "store": "",
