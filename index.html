@@ -143,6 +143,13 @@
   .bf .occ { border-color: #777; color: #c9c9c9; }
   .filters .break { flex-basis: 100%; height: 0; }
   .filters .flabel { align-self: center; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-right: 4px; }
+  .resv { position: absolute; left: 10px; bottom: 10px; background: var(--lime); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 6px 8px; }
+  .pic.taken img, .pic.taken .fallback { opacity: .35; }
+  .rbtn { align-self: flex-start; margin-top: 10px; font: 700 11px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 9px 12px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .rbtn:hover { background: var(--lime); }
+  .rbtn.mine { background: var(--lime); }
+  .rbtn.mine:hover { background: var(--pink); color: var(--paper); border-color: var(--pink); }
+  .rbtn:disabled { opacity: .45; cursor: default; background: var(--paper); }
   .listpick span { display: block; text-align: center; font: 700 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 12px; border: 1.5px solid var(--ink); cursor: pointer; color: var(--ink); margin: 0; }
   .listpick input:checked + span { background: var(--lime); }
   .listpick input[value=bf]:checked + span { background: var(--ink); color: var(--lime); }
@@ -171,7 +178,7 @@
       <div class="label">wishlist · <span id="updated"></span></div>
       <h1>Wish<br>list</h1>
       <span class="script">kat's little</span>
-      <p class="intro">Birthdays, Christmas, "saw this and thought of you" — here's what I'd actually love. Hearts = how much I want it, tags = good for New Year or birthday.</p>
+      <p class="intro">Birthdays, Christmas, "saw this and thought of you" — here's what I'd actually love. Hearts = how much I want it. Buying something? Hit “reserve” so nobody gets it twice.</p>
       <div class="actions">
         <button class="btn" id="share">Share this list</button>
       </div>
@@ -249,7 +256,6 @@
       <div class="listpick">
         <label><input type="checkbox" name="occ" value="ny"><span>New Year</span></label>
         <label><input type="checkbox" name="occ" value="bday"><span>Birthday</span></label>
-        <label><input type="checkbox" name="occ" value="any"><span>Just because</span></label>
       </div>
     </div>
     <div class="err" id="wishErr"></div>
@@ -270,6 +276,29 @@
     <div class="actions">
       <button type="button" class="btn ghost" data-close>Cancel</button>
       <button type="submit" class="btn">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="resModal">
+  <form class="sheet" id="resForm">
+    <h2>Reserve <em>gift</em></h2>
+    <p class="hint"><b id="resName"></b></p>
+    <div id="resStep1">
+      <p class="hint">Confirm your email once so reservations stay real. Other guests only see “reserved”, not who.</p>
+      <label class="field"><span>Your email</span><input name="email" type="email" required autocomplete="email" placeholder="you@mail.com"></label>
+      <div class="err" id="resErr"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn" id="resSubmit">Send confirmation</button>
+      </div>
+    </div>
+    <div id="resStep2" hidden>
+      <p class="hint">We sent a link to <b id="resEmail"></b>. Click it (check spam too) — the gift gets reserved automatically, you can keep this page open.</p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="resResend">Send again</button>
+        <button type="button" class="btn" data-close>Close</button>
+      </div>
     </div>
   </form>
 </div>
@@ -298,10 +327,10 @@ const store = {
 
 let ITEMS = [];
 let active = "all", activeOcc = "all";
-const OCC = { ny: "New Year", bday: "Birthday", any: "Just because" };
+const OCC = { ny: "New Year", bday: "Birthday" };
 // how much I want it: 1 nice · 2 really · 3 dream (old items: dream → 3, else 2)
 const wantOf = i => i.want ? +i.want : (i.dream ? 3 : 2);
-const occOf = i => Array.isArray(i.occasion) ? i.occasion : [];
+const occOf = i => Array.isArray(i.occasion) ? i.occasion.filter(o => OCC[o]) : [];
 const $ = id => document.getElementById(id);
 const grid = $("grid"), filters = $("filters");
 
@@ -688,6 +717,135 @@ async function removeWish(id) {
   catch (err) { toast(err.message); }
 }
 
+/* ---------- reservations ----------
+   Visitors can reserve a wish so nobody buys it twice.
+   To reserve, they confirm their email once (a link from Firebase).
+   Stored in Firebase (free). Setup: see RESERVATIONS.md in the repo.
+   Until FIREBASE below is filled in, the reserve buttons stay hidden. */
+const FIREBASE = {
+  apiKey: "AIzaSyB9ic-CSPg4IMCW5zEWB5X4uVE5ixOHEXs",
+  authDomain: "wishlist-3cd54.firebaseapp.com",
+  databaseURL: "https://wishlist-3cd54-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "wishlist-3cd54",
+  appId: "1:1015288709812:web:9df1492c3ca620cf41cde1"
+};
+
+let RES = {}, myUid = null, fb = null, pendingRes = null, pollTimer = null;
+const resOf = i => RES[i.id];
+const takenByOther = i => resOf(i) && resOf(i).uid !== myUid;
+const mine = i => resOf(i) && resOf(i).uid === myUid;
+const PWKEY = "wl_res_pw:";   // random password per email, kept only in this browser
+
+async function initReservations() {
+  if (!FIREBASE) return;
+  try {
+    const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const [{ initializeApp }, A, D] = await Promise.all([
+      import(V + "firebase-app.js"), import(V + "firebase-auth.js"), import(V + "firebase-database.js")
+    ]);
+    const app = initializeApp(FIREBASE);
+    fb = { auth: A.getAuth(app), db: D.getDatabase(app), A, D };
+    A.onAuthStateChanged(fb.auth, u => { myUid = u ? u.uid : null; render(); if (u) resumePending(); });
+    D.onValue(D.ref(fb.db, "reservations"), snap => { RES = snap.val() || {}; render(); });
+  } catch (e) { console.warn("reservations off:", e); fb = null; }
+}
+
+// came back from the email link (?reserve=<id>) or reserved earlier in this browser
+async function resumePending() {
+  const q = new URLSearchParams(location.search);
+  if (q.has("reserve")) { store.set("wl_pending", q.get("reserve")); history.replaceState(null, "", location.pathname); }
+  const id = store.get("wl_pending");
+  if (!id) return;
+  if (await isVerified()) { store.del("wl_pending"); await finishReserve(id); }
+}
+
+async function isVerified() {
+  const u = fb.auth.currentUser; if (!u) return false;
+  await u.reload();
+  if (!u.emailVerified) return false;
+  await u.getIdToken(true);    // refresh so the database sees the confirmed email
+  return true;
+}
+
+async function finishReserve(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item) return;
+  if (mine(item)) return closeRes();
+  if (takenByOther(item)) { closeRes(); return toast("Someone else reserved it first"); }
+  try {
+    await fb.D.set(fb.D.ref(fb.db, "reservations/" + id), { uid: myUid, at: Date.now() });
+    closeRes(); toast(`Reserved “${item.name}” ✓ thank you!`);
+  } catch (e) { closeRes(); toast("Couldn't reserve — someone may have been faster"); }
+}
+
+function openRes(item) {
+  pendingRes = item.id;
+  const f = $("resForm");
+  $("resName").textContent = item.name; $("resErr").textContent = "";
+  $("resStep1").hidden = false; $("resStep2").hidden = true;
+  f.email.value = (fb.auth.currentUser && fb.auth.currentUser.email) || "";
+  $("resModal").classList.add("open"); f.email.focus();
+}
+function closeRes() { $("resModal").classList.remove("open"); clearInterval(pollTimer); pendingRes = null; }
+
+async function sendConfirm(email) {
+  const { A, auth } = fb;
+  let u = auth.currentUser;
+  if (u && u.email !== email) { await A.signOut(auth); u = null; }
+  if (!u) {
+    const known = store.get(PWKEY + email);
+    if (known) u = (await A.signInWithEmailAndPassword(auth, email, known)).user;
+    else {
+      const pw = crypto.getRandomValues(new Uint32Array(4)).join("-");
+      try { u = (await A.createUserWithEmailAndPassword(auth, email, pw)).user; store.set(PWKEY + email, pw); }
+      catch (e) {
+        if (e.code === "auth/email-already-in-use") throw new Error("This email already reserved something from another browser or phone — please reserve from that one, or use another email.");
+        if (e.code === "auth/invalid-email") throw new Error("That email doesn't look right.");
+        throw new Error("Couldn't start — try again in a minute.");
+      }
+    }
+  }
+  if (await isVerified()) return true;     // already confirmed before → reserve right away
+  store.set("wl_pending", pendingRes);
+  await A.sendEmailVerification(u, { url: location.origin + location.pathname + "?reserve=" + encodeURIComponent(pendingRes) });
+  return false;
+}
+
+async function toggleReserve(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!fb || !item) return toast("Reserving isn't available right now");
+  if (mine(item)) {
+    if (!confirm(`Cancel your reservation for "${item.name}"?`)) return;
+    try { await fb.D.remove(fb.D.ref(fb.db, "reservations/" + id)); toast("Reservation cancelled"); }
+    catch (e) { toast("Couldn't cancel — try again"); }
+    return;
+  }
+  openRes(item);
+}
+
+$("resForm").onsubmit = async e => {
+  e.preventDefault();
+  const btn = $("resSubmit"), email = e.target.email.value.trim().toLowerCase();
+  btn.disabled = true; $("resErr").textContent = "";
+  try {
+    const id = pendingRes;
+    if (await sendConfirm(email)) { await finishReserve(id); }
+    else {
+      $("resEmail").textContent = email;
+      $("resStep1").hidden = true; $("resStep2").hidden = false;
+      // keep checking — reserve as soon as the link is clicked (even on another device)
+      clearInterval(pollTimer);
+      pollTimer = setInterval(async () => { try { if (await isVerified()) { clearInterval(pollTimer); store.del("wl_pending"); await finishReserve(id); } } catch (e) {} }, 4000);
+    }
+  } catch (err) { $("resErr").textContent = err.message; }
+  btn.disabled = false;
+};
+$("resResend").onclick = async () => {
+  try { await fb.A.sendEmailVerification(fb.auth.currentUser, { url: location.origin + location.pathname + "?reserve=" + encodeURIComponent(pendingRes) }); toast("Sent again ✓"); }
+  catch (e) { toast("Wait a minute before resending"); }
+};
+$("resModal").querySelectorAll("[data-close]").forEach(b => b.onclick = closeRes);
+
 /* ---------- render ---------- */
 function imgSrc(src) {
   // freshly uploaded photos take ~1 min to appear on Pages; in edit mode show them from GitHub directly
@@ -711,7 +869,7 @@ function renderFilters() {
   filters.querySelectorAll("[data-occ]").forEach(b => b.onclick = () => { activeOcc = b.dataset.occ; render(); });
 }
 
-const sortItems = l => l.sort((a, b) => (a.got - b.got) || (wantOf(b) - wantOf(a)));
+const sortItems = l => l.sort((a, b) => (a.got - b.got) || (!!resOf(a) - !!resOf(b)) || (wantOf(b) - wantOf(a)));
 const plural = n => `${n} item${n === 1 ? "" : "s"}`;
 
 function renderGrid() {
@@ -742,10 +900,11 @@ function fillGrid(el, list, bf) {
   if (!list.length) { el.innerHTML = `<div class="empty">${bf ? "cart's empty" : "nothing here yet"}</div>`; return; }
   el.innerHTML = list.map((i, n) => `
     <a class="card" href="${esc(i.link || "#")}" target="_blank" rel="noopener">
-      <div class="pic ${i.got ? "got" : ""}">
+      <div class="pic ${i.got ? "got" : ""} ${!bf && !i.got && resOf(i) ? "taken" : ""}">
         ${i.image ? `<img src="${esc(imgSrc(i.image))}" alt="${esc(i.name)}" loading="lazy" data-fallback="${esc(i.name)}">`
                   : `<div class="fallback">${esc(i.name)}</div>`}
         <span class="num">${String(n + 1).padStart(2, "0")}</span>
+        ${!bf && !i.got && resOf(i) ? `<span class="resv">${mine(i) ? "reserved by you" : "reserved"}</span>` : ""}
         ${wantOf(i) === 3 && !i.got ? `<span class="dream">${bf ? "must have" : "dream ♡"}</span>` : ""}
       </div>
       <div class="meta"><span>${esc(i.store)}</span><span class="price">${esc(i.price)}</span></div>
@@ -753,6 +912,7 @@ function fillGrid(el, list, bf) {
       <div class="tags"><span class="hearts" title="how much I want it">${"♥".repeat(wantOf(i))}${"♡".repeat(3 - wantOf(i))}</span>${occOf(i).map(o => `<span class="occ">${esc(OCC[o] || o)}</span>`).join("")}</div>
       ${i.note ? `<p class="note">${esc(i.note)}</p>` : ""}
       <span class="go">${i.got ? (bf ? "bought" : "already have it") : (bf ? "view →" : "get it →")}</span>
+      ${fb && !bf && !i.got ? `<button class="rbtn ${mine(i) ? "mine" : ""}" data-res="${esc(i.id)}" ${takenByOther(i) ? "disabled" : ""}>${mine(i) ? "cancel reservation" : takenByOther(i) ? "already reserved" : "reserve this gift"}</button>` : ""}
       <div class="tools">
         <button class="tool" data-act="edit" data-id="${esc(i.id)}">edit</button>
         <button class="tool" data-act="got" data-id="${esc(i.id)}">${i.got ? "undo" : bf ? "bought ✓" : "got it ✓"}</button>
@@ -763,6 +923,7 @@ function fillGrid(el, list, bf) {
   el.querySelectorAll("img[data-fallback]").forEach(img => img.onerror = () => {
     const d = document.createElement("div"); d.className = "fallback"; d.textContent = img.dataset.fallback; img.replaceWith(d);
   });
+  el.querySelectorAll(".rbtn").forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); if (!b.disabled) toggleReserve(b.dataset.res); });
   el.querySelectorAll(".tool").forEach(b => b.onclick = e => {
     e.preventDefault(); e.stopPropagation();
     const a = b.dataset.act, id = b.dataset.id;
@@ -792,6 +953,7 @@ $("share").onclick = async () => {
   } catch (e) { ITEMS = []; }
   render();
   openPendingAdd();
+  initReservations();
 })();
 </script>
 </body>
