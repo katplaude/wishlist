@@ -1,5 +1,22 @@
 [
   {
+    "id": "wmxhi7tlr",
+    "name": "good smelling candle",
+    "store": "",
+    "price": "",
+    "link": "",
+    "image": "https://i.pinimg.com/1200x/93/48/a3/9348a3963788c18a7f43bf70b46df93e.jpg",
+    "category": "house",
+    "note": "i like vanilla, amber, light sea smells, cotton...",
+    "want": 1,
+    "dream": false,
+    "occasion": [
+      "ny"
+    ],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxhi03hj",
     "name": "teaset",
     "store": "",
