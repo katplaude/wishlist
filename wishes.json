@@ -1,5 +1,22 @@
 [
   {
+    "id": "wmxhhxp60",
+    "name": "lounge wear/pyjama",
+    "store": "",
+    "price": "idk",
+    "link": "",
+    "image": "https://i.pinimg.com/736x/8e/c9/f1/8ec9f10207f46af641d43970c9afbf56.jpg",
+    "category": "fashion",
+    "note": "a cute set for staying home",
+    "want": 1,
+    "dream": false,
+    "occasion": [
+      "ny"
+    ],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmxg5gwm0",
     "name": "new phone",
     "store": "apple",
