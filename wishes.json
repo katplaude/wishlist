@@ -278,7 +278,14 @@
     "category": "fashion",
     "note": "any jaded london dress they are so pretty",
     "dream": false,
-    "got": false
+    "got": false,
+    "want": 2,
+    "occasion": [
+      "ny",
+      "bday",
+      "any"
+    ],
+    "list": "wish"
   },
   {
     "id": "wmvqguy6v",
