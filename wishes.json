@@ -1,5 +1,20 @@
 [
   {
+    "id": "wmy98g4sk",
+    "name": "LED Face Mask",
+    "store": "Amazon",
+    "price": "idk",
+    "link": "https://www.amazon.de/-/en/Shark-CryoGlow-Anti-aging-clarification-infrared/dp/B0FN4T23Q5/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vXHjws1pBmDGZ92EXlvGLdDjsSrrm8g79x_bc8btICTODnP8vRaWEG3c-50AeFmR3ncmpvQsnTYuz_PpjJBMUsv-4HfaQ7Bfab-z1uhWseDPTq0WsYc7OOO3bzpHucWTO3ku53F9qwDXgpM4eaUVcnU7IB35zHzO-KzAKXgKZnBj2ttl3IhBsWnPvGFa2VH0NYZuaboJX1FCq44F2Ifn21ilfgRmncqYGL4Z9L7k29X7f6NzmG_uLxbNk5JT9peFLaVEEPZFW9QHcTSXQwEZW_TyjIFZhgZlEe3Bvl-XCS8.1bYzzc8AutfvmTpSlNed70R7mrJM8DWPkFr8H7MLmAc&dib_tag=se&keywords=led%2Bface%2Bmask%2Blight%2Btherapy&qid=1798580499&sr=8-1&ufe=app_do%3Aamzn1.fos.0187bea9-5b70-4ee4-bc8e-827b7fe1d604&th=1",
+    "image": "https://m.media-amazon.com/images/I/61djvUnhHEL._AC_UL640_QL65_.jpg",
+    "category": "wellbeing",
+    "note": "can be any good brand, this one is from shark",
+    "want": 3,
+    "dream": true,
+    "occasion": [],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmy98csky",
     "name": "armani beauty bronzer 100",
     "store": "Cultbeauty",
