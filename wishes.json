@@ -1,5 +1,20 @@
 [
   {
+    "id": "wmy97bmhv",
+    "name": "Light Therapy SAD lamp",
+    "store": "Amazon",
+    "price": "30€",
+    "link": "https://www.amazon.com/Verilux-HappyLight-Lucent-Therapy-UV-Free/dp/B079YBGPM5/ref=sr_1_6?crid=RYYQ7GNIJKU9&dib=eyJ2IjoiMSJ9.UUSnri95mIViMeP4D7Umj0w39myqWQO5ETETrke7nz7Ruo0raxVeIn7OIxdRIvgmNEhpX--idSaHmu2Lr-8Y-kfluZdwwTDtGx8_QdmBxGPxgPOWgtHSuivpYqcqQbSlGU4KELPW2D37k3ZsQab6EEUngw8X7yPoyIMGriN7bgj39AboSx_JOShqzWTrAVex-o7Pt_9c01o-z8BaVtD3cWwXXQCYuXyIP9k1tjtsHDPYsEJZiUv8FwxPoU3UBBzwLwExbisSkXthT3ErSEvXQZb_SO46utL-ry54mPhl71Q.-hbwXVYHLJIhthHXvSyPZmJcfNZUzHFj1eOUwX_6H1I&dib_tag=se&keywords=sad+light+therapy&qid=1798578572&sprefix=sad+light%2Caps%2C243&sr=8-6",
+    "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/518-IvIwBFL._AC_UL640_FMwebp_QL65_.jpg",
+    "category": "wellbeing",
+    "note": "to improve my mood in winter",
+    "want": 1,
+    "dream": false,
+    "occasion": [],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmy977lpg",
     "name": "acupressure slippers",
     "store": "Amazon",
