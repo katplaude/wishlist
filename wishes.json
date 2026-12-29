@@ -1,5 +1,20 @@
 [
   {
+    "id": "wmy97z75f",
+    "name": "Theragun Mini",
+    "store": "Therabody EU",
+    "price": "€219",
+    "link": "https://www.therabody.eu/en-eu/products/theragun-mini-gen-3-black",
+    "image": "http://www.therabody.eu/cdn/shop/files/Mini-Gen-3-Black-PLP-Thumbnail-1.png?v=1741838913",
+    "category": "wellbeing",
+    "note": "",
+    "want": 2,
+    "dream": false,
+    "occasion": [],
+    "list": "wish",
+    "got": false
+  },
+  {
     "id": "wmy97gj7j",
     "name": "lymphatic vibration plate",
     "store": "Amazon",
